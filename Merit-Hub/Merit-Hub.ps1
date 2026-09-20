@@ -3889,6 +3889,7 @@ function Invoke-JumpstartVault {
     Write-HubMap -Here '4'
     Write-HubDrillIn '4'
     [void](Invoke-MeritPrereqs)
+    [void](Install-MeritVercelCli)
     $vaultDest = Get-HubVaultDest
     $gitDir = Join-Path $vaultDest '.git'
     if (Test-Path -LiteralPath $gitDir) {
@@ -3945,6 +3946,45 @@ function Invoke-JumpstartVault {
         return
     }
     Write-Fail 'Vault BootStrap not found on pinned tag.'
+}
+
+function Install-MeritVercelCli {
+    <#
+      Keep the Vercel CLI inside the MERIT tools root. Authentication remains
+      a separate session under C:\Tools\Vercel\profiles\v01; this function
+      installs only the CLI package and never writes credentials.
+    #>
+    $tools = Get-MyMeritToolsRoot
+    $vercelRoot = Join-Path $tools 'Vercel'
+    $cliRoot = Join-Path $vercelRoot 'cli'
+    $profileRoot = Join-Path $vercelRoot 'profiles\v01'
+    New-Item -ItemType Directory -Force -Path $cliRoot, $profileRoot | Out-Null
+    $npm = Get-Command npm.cmd -ErrorAction SilentlyContinue
+    if (-not $npm) { $npm = Get-Command npm -ErrorAction SilentlyContinue }
+    if (-not $npm) {
+        Write-Warn 'npm was not found; Vercel CLI was not installed. Install Node LTS, then rerun Vault setup.'
+        return $false
+    }
+    $pkg = Join-Path $cliRoot 'package.json'
+    if (-not (Test-Path -LiteralPath $pkg)) {
+        Push-Location $cliRoot
+        try { & $npm.Source init -y --silent | Out-Null } finally { Pop-Location }
+    }
+    $vercelBin = Join-Path $cliRoot 'node_modules\.bin\vercel.cmd'
+    if (-not (Test-Path -LiteralPath $vercelBin)) {
+        Write-Info 'Installing pinned Vercel CLI under MYMERITTOOLS\Vercel\cli ...'
+        Push-Location $cliRoot
+        try { & $npm.Source install --no-package-lock --no-save 'vercel@59.7.0' | Out-Host } finally { Pop-Location }
+    }
+    if (Test-Path -LiteralPath $vercelBin) {
+        Set-Item -Path 'Env:MERIT_VERCEL_CLI' -Value $vercelBin
+        Set-Item -Path 'Env:MERIT_VERCEL_GLOBAL_CONFIG' -Value $profileRoot
+        Write-Ok "Vercel CLI ready: $vercelBin"
+        Write-Note "Vercel profile root: $profileRoot (login session only; credentials are not bundled)"
+        return $true
+    }
+    Write-Warn 'Vercel CLI installation did not complete.'
+    return $false
 }
 
 function Invoke-HubSprawlScan {

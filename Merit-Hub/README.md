@@ -4,6 +4,14 @@
 
 `%MYMERITTOOLS%` (e.g. `C:\Tools` or `C:\DevTools`) is a **laptop folder**, not a git repo. Menu **1** installs `merit-venv` and shims on the machine; do not copy your Tools tree back into this repo.
 
+When the Vault path is selected, Hub also installs the pinned Vercel CLI under
+`%MYMERITTOOLS%\Vercel\cli` and reserves
+`%MYMERITTOOLS%\Vercel\profiles\v01` for the V01 login session. The CLI is
+not installed globally through `AppData\Roaming\npm`, and credentials are
+never bundled or committed. `merit.ps1 deploy vercel` prefers this sandboxed
+CLI and profile; run the V01 login helper after bootstrap when a session is
+needed.
+
 **Current release:** **MERIT Skills `0.5.207`**. The matching Git tag is `skills-v0.5.207`; menu **K** is the advanced rollback selector.
 
 **Raw download:** `https://raw.githubusercontent.com/AgentDraven/merit-agent-skills/main/Merit-Hub/Merit-Hub.ps1`
