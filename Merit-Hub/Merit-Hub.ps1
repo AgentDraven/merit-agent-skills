@@ -3954,7 +3954,10 @@ function Install-MeritVercelCli {
       a separate session under C:\Tools\Vercel\profiles\v01; this function
       installs only the CLI package and never writes credentials.
     #>
-    $tools = Get-MyMeritToolsRoot
+    # Vercel is deliberately sandboxed in the canonical tools surface.  Do
+    # not inherit a stale MYMERITTOOLS override (for example C:\DTools) for
+    # this installer; the deploy wrapper resolves C:\Tools first as well.
+    $tools = 'C:\Tools'
     $vercelRoot = Join-Path $tools 'Vercel'
     $cliRoot = Join-Path $vercelRoot 'cli'
     $profileRoot = Join-Path $vercelRoot 'profiles\v01'

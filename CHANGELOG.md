@@ -1,3 +1,8 @@
+## [0.5.208] - 2026-09-22
+
+### Fixed
+- Hub: preserve the current V01 operator-tooling behavior in the launcher.
+
 ## [0.5.207] - 2026-09-16
 
 ### Fixed

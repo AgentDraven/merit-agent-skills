@@ -1,26 +1,21 @@
-﻿{
-    "schemaVersion":  1,
-    "status":  "validated",
-    "target":  "C:\\DApps\\merit-agent-skills",
-    "validatedAt":  "2026-09-16T20:31:47.8913037-07:00",
-    "gitHead":  "5ed64e4",
-    "gitStatus":  [
-                      " M CHANGELOG.md",
-                      " M Merit-Hub.ps1",
-                      " M Merit-Hub/Merit-Hub.ps1",
-                      " M Merit-Hub/README.md",
-                      " M README.md",
-                      " M VERSION",
-                      " M cfg/compatset.skills.json",
-                      " M cfg/merit_law.json",
-                      " M cfg/oss-bench.template.json"
-                  ],
-    "lawContractId":  "MERIT-CLOSEOUT-1",
-    "lawContractVersion":  1,
-    "lawCommand":  "merit.ps1 law closeout",
-    "validationCommand":  "merit.ps1 closeout --path \u003crepo\u003e --validate-only",
-    "releaseCommand":  "merit.ps1 closeout",
-    "operatorReleaseCommand":  "vault scripts/merit.ps1 mXin",
-    "chatThreeThreeRequired":  true,
-    "releaseNotPerformed":  true
+{
+  "schemaVersion": 1,
+  "status": "validated",
+  "target": "C:\\DApps\\merit-agent-skills",
+  "validatedAt": "2026-09-22T16:08:12.1217168-07:00",
+  "gitHead": "1539b0a",
+  "gitStatus": [
+    " M CHANGELOG.md",
+    " M Merit-Hub/Merit-Hub.ps1",
+    " M VERSION",
+    " M docs/IAR/evidence/closeout-validation.json"
+  ],
+  "lawContractId": "MERIT-CLOSEOUT-1",
+  "lawContractVersion": 1,
+  "lawCommand": "merit.ps1 law closeout",
+  "validationCommand": "merit.ps1 closeout --path <repo> --validate-only",
+  "releaseCommand": "merit.ps1 closeout",
+  "operatorReleaseCommand": "vault scripts/merit.ps1 mXin",
+  "chatThreeThreeRequired": true,
+  "releaseNotPerformed": true
 }
