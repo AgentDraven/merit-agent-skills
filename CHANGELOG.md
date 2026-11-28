@@ -1,3 +1,8 @@
+## [0.5.209] - 2026-11-27
+
+### Added
+- New skill `merit-optimize-tokens`: audit and cut a multi-agent fleet's token cost — counted baseline, zero-change analysis, scenario plans with token estimates, and a weekly measurement tracker. Full self-contained SKILL.md with references (token math + tracker template).
+
 ## [0.5.208] - 2026-09-22
 
 ### Fixed
