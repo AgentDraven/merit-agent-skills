@@ -273,6 +273,7 @@ The MERIT helper runs the demo checks and writes screenshots under `merit-demo d
 | `merit-admin-gate` | MeritAdminGate phrase auth |
 | `merit-deploy-vercel` | Scoped Vercel deploy (your team scope) |
 | `merit-onboard` | OSS quickstart → merit-demo |
+| `merit-optimize-tokens` | Cut a multi-agent fleet's token cost: counted baseline, zero-change analysis, scenario plans, weekly measure |
 | `meritcert`, `merit-closeout`, `merit-iar` | Vocabulary; vault operators run writes |
 
 `merit.ps1 create` (v0.3.31+): **Cloud First** — live `merit-prod` `/apps/<app>/play`. Phase 7 jumpstart portal + PRD include Make Art, ecosystem providers, PAR packages, and consumer examples (CAST = Cloud-Assisted Autonomous Synth-Podcast Theatre, DIRT, SomaTune, M4FI, Tranquil Balance). Phase 8 publishes portal/ to here.now when credentials exist.

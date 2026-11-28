@@ -1,14 +1,16 @@
 {
   "schemaVersion": 1,
   "status": "validated",
-  "target": "C:\\DApps\\merit-agent-skills",
-  "validatedAt": "2026-09-22T16:08:12.1217168-07:00",
-  "gitHead": "1539b0a",
+  "target": "/home/hatch/workspace/merit-agent-skills-git",
+  "validatedAt": "2026-11-28T04:24:10.7003559+00:00",
+  "gitHead": "baf0308",
   "gitStatus": [
-    " M CHANGELOG.md",
-    " M Merit-Hub/Merit-Hub.ps1",
-    " M VERSION",
-    " M docs/IAR/evidence/closeout-validation.json"
+    "M  README.md",
+    "M  docs/IAR/evidence/closeout-validation.json",
+    "A  skills/merit-optimize-tokens/README.md",
+    "A  skills/merit-optimize-tokens/SKILL.md",
+    "A  skills/merit-optimize-tokens/references/token-math.md",
+    "A  skills/merit-optimize-tokens/references/tracker-template.md"
   ],
   "lawContractId": "MERIT-CLOSEOUT-1",
   "lawContractVersion": 1,
