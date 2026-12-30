@@ -48,6 +48,23 @@ Open the file the way the reader will: GitHub preview, local render, PDF page
 images, or a screenshot. If the rendered form is a wall, or headings vanish
 into prose, the file fails. Fix and re-render.
 
+## Messages companion — MERIT No AI Slop Rules
+
+The Human Readable Rule above governs files. Its companion governs
+**messages**: chats and inboxes, prospect messages first. The MERIT No AI
+Slop Rules (Master's direct order, Dec 29, 2026; vault
+audit/NO-AI-SLOP-RULES-2026-12-29.md; L1 §0.A.6A) are the rule of record:
+
+1. Lines, not walls. One idea per line; a block paragraph in a message is slop.
+2. Prices bare, own line. Never buried in a sentence, never in brackets.
+3. Short, not broken. Cut length, never grammar; keep the small words that
+   make it sound human.
+4. No em-dashes. Commas, colons, line breaks.
+5. Say it out loud first. If you would not say it to a neighbor, cut it.
+6. No canned closes. No scripted sign-offs; end where the content ends; no
+   signature where the name already shows.
+7. Stop when done. Every extra line earns its place; ~35 words beat ~110.
+
 ## Output
 
 For a fix request: return the corrected file plus a short "What changed" list
